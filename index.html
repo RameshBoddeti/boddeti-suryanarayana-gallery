@@ -119,4 +119,28 @@ function render(){
  shown.forEach(p=>{const card=document.createElement('article');card.className='painting';
  const visual=p.image?'<img src="'+p.image+'" alt="'+escapeHtml(p.title)+'">':'<div class="no-image">Painting photo will appear here<br>after it is uploaded</div>';
  const msg='Hello, I am interested in "'+p.title+'". Please share more details.';
- card.innerHTML='<div class="painting-image">'+visual+'</div><div class="painting-info"><div class="meta">'+escapeHtml(p.style)+(p.size?' · '+escapeHtml(p.size):'')+'</div><h3>'+escapeHtml(p.title)+'</h3>'+(p.desc?'<div style="font:13px Arial,sans-serif;color:#77716a;line-height:1
+ card.innerHTML='<div class="painting-image">'+visual+'</div><div class="painting-info"><div class="meta">'+escapeHtml(p.style)+(p.size?' · '+escapeHtml(p.size):'')+'</div><h3>'+escapeHtml(p.title)+'</h3>'+(p.desc?'<div style="font:13px Arial,sans-serif;color:#77716a;line-height:1.5">'+escapeHtml(p.desc)+'</div>':'')+'<div class="price-row"><span class="price">'+money(p.price)+'</span><span class="status '+(p.sold?'sold':'')+'">'+(p.sold?'Sold':'Available')+'</span></div></div>'+(p.sold?'':'<a class="enquire" target="_blank" rel="noopener" href="'+waLink(msg)+'">ENQUIRE ON WHATSAPP →</a>');
+ grid.appendChild(card)});
+ $('contactWhatsApp').href=waLink('Hello, I would like to enquire about your paintings.');
+ $('waNumber').value=whatsapp;
+ $('manageList').innerHTML='';
+ paintings.forEach((p,i)=>{const row=document.createElement('div');row.className='manage-item';row.innerHTML='<span><strong>'+escapeHtml(p.title)+'</strong> · '+money(p.price)+' · '+(p.sold?'Sold':'Available')+'</span><span><button data-sold="'+i+'">'+(p.sold?'Mark available':'Mark sold')+'</button> <button data-delete="'+i+'">Delete</button></span>';$('manageList').appendChild(row)});
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}));
+$('waNumber').addEventListener('change',e=>{whatsapp=e.target.value.trim();localStorage.setItem(WAKEY,whatsapp);render()});
+$('addPainting').addEventListener('click',async()=>{
+ const title=$('pTitle').value.trim(),price=$('pPrice').value;
+ if(!title||price===''){alert('Please enter a painting title and price.');return}
+ let image='';const file=$('pImage').files[0];
+ if(file){if(file.size>3*1024*1024){alert('Please choose an image under 3 MB.');return}
+ image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ paintings.push({id:Date.now(),title,price:Number(price),style:$('pStyle').value,size:$('pSize').value.trim(),desc:$('pDesc').value.trim(),image,sold:false});
+ save();['pTitle','pPrice','pSize','pDesc','pImage'].forEach(id=>$(id).value='');alert('Painting added to the gallery.');
+});
+$('manageList').addEventListener('click',e=>{const s=e.target.dataset.sold,d=e.target.dataset.delete;if(s!==undefined){paintings[Number(s)].sold=!paintings[Number(s)].sold;save()}if(d!==undefined&&confirm('Delete this painting from the gallery?')){paintings.splice(Number(d),1);save()}});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({paintings,whatsapp},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='suryanarayana-gallery-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('importData').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.paintings))throw Error();paintings=data.paintings;whatsapp=data.whatsapp||whatsapp;localStorage.setItem(WAKEY,whatsapp);save();alert('Gallery backup imported.')}catch{alert('This backup file is not valid.')}e.target.value=''});
+$('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
