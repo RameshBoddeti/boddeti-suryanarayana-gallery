@@ -1,65 +1,92 @@
-<section id="biodata" class="biodata-section">
-  <div class="container">
-    <h2>Artist Bio-Data & Profile</h2>
-    
-    <!-- Personal & Professional Details -->
-    <div class="biodata-grid">
-      <div class="biodata-card">
-        <h3>Personal & Career Overview</h3>
-        <table class="biodata-table">
-          <tr>
-            <th>Name of the Artist</th>
-            <td>Boddeti Suryanarayana</td>
-          </tr>
-          <tr>
-            <th>Designation</th>
-            <td>Retired Drawing Teacher</td>
-          </tr>
-          <tr>
-            <th>Qualification</th>
-            <td>B.F.A (Bachelor of Fine Arts)</td>
-          </tr>
-          <tr>
-            <th>Artistic Experience</th>
-            <td>35 Years</td>
-          </tr>
-          <tr>
-            <th>Date of Birth</th>
-            <td>01-07-1955</td>
-          </tr>
-          <tr>
-            <th>Date of Retirement</th>
-            <td>30-06-2013</td>
-          </tr>
-          <tr>
-            <th>Birthplace</th>
-            <td>Gopalapalli Village, Srungavarapu Kota Mandal, Vizianagaram Dist., A.P.</td>
-          </tr>
-        </table>
-      </div>
-
-      <!-- Awards & Recognition -->
-      <div class="biodata-card">
-        <h3>Awards & Recognition</h3>
-        <ul class="awards-list">
-          <li><strong>2020:</strong> 'Art Maestro' International Award by World-Wide Art Movement.</li>
-          <li><strong>2007–2022:</strong> Konaseema Chitrakala Parishad International Awards.</li>
-          <li><strong>2019:</strong> Visakhapatnam Swathi Vasanthi Cultural Puraskaram by Nellore Ameer Art Academy.</li>
-          <li><strong>2019:</strong> 2nd Prize in Youth Festival organized by Sri Darshini Kalakoodam, Chennai.</li>
-          <li><strong>2018:</strong> Ugadi Puraskaram by the then Hon'ble C.M. Sri Nara Chandrababu Naidu.</li>
-          <li><strong>2013–2020:</strong> Tamilnadu Art and Crafts Improvement Association – Annual Art Exhibition Participation.</li>
-          <li><strong>2009:</strong> AP State Best Teacher Award by the then Hon'ble C.M. Sri K. Rosaiah.</li>
-          <li><strong>2007:</strong> Best Teacher Award by DEO, Visakhapatnam.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Updated Contact Details -->
-    <div id="contact" class="contact-card">
-      <h3>Contact & Permanent Address</h3>
-      <p><strong>Address:</strong> B. Suryanarayana, Rtd. Drawing Teacher, Pillavari Thota, Chodavaram Village, Anakapalli District, Andhra Pradesh – 531036</p>
-      <p><strong>Phone:</strong> <a href="tel:+918125702585">81257 02585</a> / <a href="tel:+918074700756">80747 00756</a></p>
-      <p><strong>Email:</strong> <a href="mailto:surya.cckn@gmail.com">surya.cckn@gmail.com</a></p>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore traditional and modern original paintings by Boddeti Suryanarayana. Enquire through WhatsApp.">
+<title>Boddeti Suryanarayana | Art Gallery</title>
+<style>
+:root{--ink:#22201d;--muted:#77716a;--paper:#fbf8f2;--card:#fffdf9;--accent:#a45b36;--accent2:#d7b58b;--line:#e9e1d6;--green:#246b48}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,select,textarea{font:inherit}a{color:inherit}.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px);border-bottom:1px solid var(--line);background:#fffdf9;position:sticky;top:0;z-index:5}
+.brand{font-size:18px;letter-spacing:.08em;font-weight:bold}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.24em;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font:13px Arial,sans-serif}nav a{text-decoration:none;color:#625b53}nav a:hover{color:var(--accent)}
+.hero{min-height:510px;padding:75px max(7vw,24px);display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;background:linear-gradient(115deg,#f5eee3,#fbf8f2 60%,#efe1d0)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:bold}
+h1{font-size:clamp(42px,5.5vw,74px);line-height:1.03;font-weight:normal;margin:18px 0}.hero p{font-size:18px;line-height:1.7;color:#625b53;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--accent);padding:13px 20px;text-decoration:none;font:13px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;background:var(--accent);color:white}.btn.secondary{background:transparent;color:var(--accent)}.hero-art{height:360px;position:relative;display:flex;align-items:center;justify-content:center}
+.art-frame{width:min(78%,360px);height:320px;padding:13px;background:#fff;box-shadow:0 22px 55px #5b3a2026;transform:rotate(2deg)}.art-placeholder{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 30% 30%,#e3ba7b 0 9%,transparent 10%),linear-gradient(145deg,#294c43,#b36d45 48%,#e2bb83);font-size:25px;font-style:italic}.floating-note{position:absolute;bottom:12px;right:2%;background:#fffdf9;padding:14px 18px;box-shadow:0 8px 25px #00000012;font:12px Arial,sans-serif;letter-spacing:.06em}
+.section{padding:76px max(5vw,20px)}.section-head{text-align:center;margin-bottom:34px}.section h2{font-size:38px;font-weight:normal;margin:10px 0}.section-head p{font:14px Arial,sans-serif;color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:25px 0 32px}.filter{background:transparent;border:1px solid var(--line);padding:9px 16px;cursor:pointer;font:12px Arial,sans-serif;color:#5f5850}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:auto}.painting{background:var(--card);border:1px solid var(--line);overflow:hidden}.painting-image{height:260px;background:#e9dfd0;display:flex;align-items:center;justify-content:center;overflow:hidden}.painting-image img{width:100%;height:100%;object-fit:cover}.painting-image .no-image{font:13px Arial,sans-serif;color:#82796d;text-align:center;padding:25px}.painting-info{padding:18px 19px}.painting-info h3{font-size:21px;font-weight:normal;margin:0 0 7px}.meta{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:17px}.price{font:bold 17px Arial,sans-serif}.status{font:10px Arial,sans-serif;color:var(--green);text-transform:uppercase;letter-spacing:.08em}.status.sold{color:#a24c42}.enquire{display:block;text-align:center;text-decoration:none;border-top:1px solid var(--line);padding:13px;font:12px Arial,sans-serif;color:var(--accent)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px}
+.about{background:#272b27;color:#f7f1e8;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}.about h2{font-size:40px;font-weight:normal;margin:12px 0}.about p{font-size:17px;line-height:1.8;color:#d4cec4}.about-mark{border:1px solid #8e806b;padding:35px;text-align:center;font-size:26px;line-height:1.5;color:#e4c49d}
+.biodata-wrap{max-width:1100px;margin:auto}.biodata-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px}.biodata-card{background:var(--card);border:1px solid var(--line);padding:26px}.biodata-card h3{margin:0 0 16px;font-size:24px;font-weight:normal;border-bottom:1px solid var(--line);padding-bottom:10px}.bio-table{width:100%;border-collapse:collapse;font:13px Arial,sans-serif}.bio-table th,.bio-table td{padding:9px 6px;border-bottom:1px solid #f0e9de;text-align:left;vertical-align:top}.bio-table th{width:42%;color:var(--muted);font-weight:bold}.awards-list{margin:0;padding-left:18px;font:13px Arial,sans-serif;line-height:1.65;color:#46403a}.awards-list li{margin-bottom:9px}
+.contact{text-align:center}.contact p{font:15px Arial,sans-serif;color:var(--muted);line-height:1.7}.contact-details{max-width:680px;margin:18px auto 6px;background:var(--card);border:1px solid var(--line);padding:20px 24px;font:13px Arial,sans-serif;line-height:1.8;color:#46403a}.contact .btn{margin-top:16px}
+footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:11px Arial,sans-serif;letter-spacing:.08em}
+.admin{background:#f0e9de;padding:35px max(5vw,20px)}.admin-inner{max-width:950px;margin:auto}.admin h2{font-size:28px;font-weight:normal}.admin p{font:13px Arial,sans-serif;color:#6c645a;line-height:1.6}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.admin input,.admin select,.admin textarea{width:100%;padding:12px;border:1px solid #d8cdbf;background:#fffdf9;color:var(--ink);font:13px Arial,sans-serif}.admin textarea{min-height:75px;resize:vertical}.admin label{display:block;font:11px Arial,sans-serif;color:#625b53;margin-bottom:6px}.field{margin-bottom:12px}.admin-buttons{display:flex;gap:10px;flex-wrap:wrap}.admin .btn{border:0}.admin .btn.secondary{border:1px solid var(--accent)}.manage-list{margin-top:18px;display:grid;gap:8px}.manage-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fffdf9;border:1px solid #e4dbcf;padding:10px 12px;font:12px Arial,sans-serif}.manage-item button{border:0;background:transparent;color:#9c493b;cursor:pointer}.small-note{font:11px Arial,sans-serif;color:#776f64;margin-top:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px;gap:15px}.hero-art{height:290px}.art-frame{height:260px}.gallery{grid-template-columns:repeat(2,1fr)}.about,.biodata-grid{grid-template-columns:1fr}.about-mark{max-width:420px;margin:auto}nav{gap:12px}.topbar{padding:14px 18px}}
+@media(max-width:560px){.brand{font-size:14px}nav{font-size:11px;gap:10px}.hero{min-height:auto}.hero-art{height:260px}.gallery{grid-template-columns:1fr;max-width:420px}.painting-image{height:290px}.section{padding:58px 18px}.section h2{font-size:32px}.admin-grid{grid-template-columns:1fr}.manage-item{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" style="text-decoration:none">BODDETI SURYANARAYANA<small>ARTIST · ORIGINAL PAINTINGS</small></a>
+  <nav><a href="#gallery">Gallery</a><a href="#artist">Artist</a><a href="#biodata">Bio-Data</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">A collection of original art</div><h1>Art that brings<br>spaces to life.</h1>
+ <p>Explore traditional and modern paintings by <strong>Boddeti Suryanarayana</strong>. Each artwork is created with care, imagination and a love for colour.</p>
+ <div class="actions"><a class="btn" href="#gallery">Explore paintings</a><a class="btn secondary" href="#biodata">Artist bio-data</a></div></div>
+ <div class="hero-art"><div class="art-frame"><div class="art-placeholder">Every painting<br>tells a story</div></div><div class="floating-note">35+ YEARS OF ARTISTRY · B.F.A</div></div>
 </section>
+<section class="section" id="gallery">
+ <div class="section-head"><div class="eyebrow">The collection</div><h2>Selected Paintings</h2><p>Browse the collection and enquire directly about a piece you love.</p></div>
+ <div class="filters"><button class="filter active" data-filter="All">All paintings</button><button class="filter" data-filter="Traditional">Traditional</button><button class="filter" data-filter="Modern">Modern</button></div>
+ <div class="gallery" id="galleryGrid"></div>
+</section>
+<section class="section about" id="artist">
+ <div class="about-mark">“Creativity is a journey<br>of colour, culture<br>and expression.”</div>
+ <div><div class="eyebrow" style="color:#d7b58b">Meet the artist</div><h2>Boddeti Suryanarayana</h2><p>A B.F.A graduate and Retired Drawing Teacher with 35 years of experience working across traditional and modern art styles. Born in Gopalapalli Village (Srungavarapu Kota Mandal, Vizianagaram District, Andhra Pradesh) and residing in Chodavaram, Anakapalli District, he has been honoured with state and international art and teaching awards.</p><p>Interested in a painting or a commissioned artwork? Send an enquiry and start a conversation.</p></div>
+</section>
+<section class="section" id="biodata">
+ <div class="biodata-wrap">
+  <div class="section-head"><div class="eyebrow">Profile &amp; recognition</div><h2>Artist Bio-Data</h2><p>Background, qualifications, experience, and awards of Boddeti Suryanarayana.</p></div>
+  <div class="biodata-grid">
+   <div class="biodata-card">
+    <h3>Personal &amp; Career Details</h3>
+    <table class="bio-table">
+     <tr><th>Name of the Artist</th><td>Boddeti Suryanarayana</td></tr>
+     <tr><th>Designation</th><td>Retired Drawing Teacher</td></tr>
+     <tr><th>Qualification</th><td>B.F.A</td></tr>
+     <tr><th>Experience as Artist</th><td>35 Years</td></tr>
+     <tr><th>Date of Birth</th><td>01-07-1955</td></tr>
+     <tr><th>Date of Retirement</th><td>30-06-2013</td></tr>
+     <tr><th>Place of Birth</th><td>Gopalapalli Village</td></tr>
+     <tr><th>Mandal</th><td>Srungavarapu Kota</td></tr>
+     <tr><th>District</th><td>Vizianagaram Dist., A.P.</td></tr>
+    </table>
+   </div>
+   <div class="biodata-card">
+    <h3>Awards &amp; Exhibitions</h3>
+    <ul class="awards-list">
+     <li><strong>2007:</strong> Best Teacher Award by DEO, Visakhapatnam.</li>
+     <li><strong>2009:</strong> AP State Best Teacher Award by the then C.M. Sri K. Rosaiah.</li>
+     <li><strong>2018:</strong> Ugadi Purasakaram by the then C.M. Sri Nara Chandra Babu Naidu.</li>
+     <li><strong>2020:</strong> 'Art Maestro' International Award by World – Wide Art Movement.</li>
+     <li><strong>2019:</strong> 2nd Prize in Youth Festival organized by Sri Darshini Kalakoodam, Chennai.</li>
+     <li><strong>2007–2022:</strong> Konaseema Chitrakala Parishad International Awards.</li>
+     <li><strong>2019:</strong> Visakhapatnam Swathi Vasanthi Cultural Puraskaram by Nellore Ameer Art Academy.</li>
+     <li><strong>2013 to 2020:</strong> Tamilnadu Art and Crafts Improvement Association – Annual Art Exhibition Participation.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section contact" id="contact">
+ <div class="eyebrow">Get in touch</div><h2>Find a painting for your space.</h2>
+ <p>For prices, availability, commissions or delivery details,<br>contact the artist directly by phone, email, or WhatsApp.</p>
+ <div class="contact-details">
+  <div><strong>Permanent Address:</strong> B. Suryanarayana, Rtd Drawing Teacher, Pillavari Thota, Chodavaram Village, Anakapalli District, Andhra Pradesh – 531036</div>
+  <div><strong>Phone:</strong> <a href="tel:+918125702585">8125702585</a> / <a href="tel:+918074700756">8074700756</a></div>
+  <div><strong>Email:
