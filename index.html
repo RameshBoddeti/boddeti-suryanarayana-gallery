@@ -93,27 +93,25 @@ footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:
 <footer>© <span id="year"></span> BODDETI SURYANARAYANA · ORIGINAL ARTWORK</footer>
 <script>
 const WHATSAPP_NUMBER = '918125702585';
+const TOTAL_PAINTINGS = 24;
 
-const PAINTINGS = [
-  {
-    title: 'Original Painting I',
-    price: null,
-    style: 'Traditional',
-    size: '',
-    desc: 'Original artwork by Boddeti Suryanarayana.',
-    image: 'painting1.jpg',
-    sold: false
-  },
-  {
-    title: 'Original Painting II',
-    price: null,
-    style: 'Traditional',
-    size: '',
-    desc: 'Original artwork by Boddeti Suryanarayana.',
-    image: 'painting2.jpg',
-    sold: false
-  }
-];
+// Optional overrides for specific numbers (1..24), e.g.:
+// const CUSTOM_DETAILS = { 1: { title: 'Village Elder', style: 'Traditional', sold: false } };
+const CUSTOM_DETAILS = {};
+
+const PAINTINGS = Array.from({ length: TOTAL_PAINTINGS }, (_, index) => {
+  const num = index + 1;
+  const custom = CUSTOM_DETAILS[num] || {};
+  return {
+    title: custom.title || 'Original Painting ' + num,
+    price: custom.price ?? null,
+    style: custom.style || 'Traditional',
+    size: custom.size || '',
+    desc: custom.desc || 'Original artwork by Boddeti Suryanarayana.',
+    image: custom.image || ('painting' + num + '.jpg'),
+    sold: Boolean(custom.sold)
+  };
+});
 
 const $ = id => document.getElementById(id);
 const money = n => Number(n) > 0 ? '₹' + Number(n).toLocaleString('en-IN') : '';
@@ -127,12 +125,12 @@ function render() {
   const grid = $('galleryGrid');
   const active = document.querySelector('.filter.active')?.dataset.filter || 'All';
   const shown = PAINTINGS.filter(p => active === 'All' || p.style === active);
-  grid.innerHTML = shown.length ? '' : '<div class="empty">New paintings will be added to the gallery soon.</div>';
+  grid.innerHTML = shown.length ? '' : '<div class="empty">No paintings in this category yet.</div>';
   shown.forEach(p => {
     const card = document.createElement('article');
     card.className = 'painting';
     const visual = p.image
-      ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '">'
+      ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" onerror="this.closest(\'.painting\').style.display=\'none\'">'
       : '<div class="no-image">Painting photo</div>';
     const priceText = money(p.price);
     const msg = 'Hello, I am interested in "' + p.title + '". Please share more details.';
