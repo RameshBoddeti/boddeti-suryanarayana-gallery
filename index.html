@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore traditional and modern original paintings by Boddeti Suryanarayana. Enquire through WhatsApp.">
+<meta name="description" content="Explore original paintings by Boddeti Suryanarayana. Enquire through WhatsApp.">
 <title>Boddeti Suryanarayana | Art Gallery</title>
 <style>
 :root{--ink:#22201d;--muted:#77716a;--paper:#fbf8f2;--card:#fffdf9;--accent:#a45b36;--accent2:#d7b58b;--line:#e9e1d6;--green:#246b48}
@@ -35,13 +35,13 @@ footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:
 <main>
 <section class="hero" id="home">
  <div><div class="eyebrow">A collection of original art</div><h1>Art that brings<br>spaces to life.</h1>
- <p>Explore traditional and modern paintings by <strong>Boddeti Suryanarayana</strong>. Each artwork is created with care, imagination and a love for colour.</p>
+ <p>Explore original paintings by <strong>Boddeti Suryanarayana</strong>. Each artwork is created with care, imagination and a love for colour.</p>
  <div class="actions"><a class="btn" href="#gallery">Explore paintings</a><a class="btn secondary" href="#contact">Enquire about artwork</a></div></div>
- <div class="hero-art"><div class="art-frame"><div class="art-placeholder">Every painting<br>tells a story</div></div><div class="floating-note">TRADITIONAL · MODERN · ORIGINAL</div></div>
+ <div class="hero-art"><div class="art-frame"><div class="art-placeholder">Every painting<br>tells a story</div></div><div class="floating-note">ORIGINAL ARTWORK</div></div>
 </section>
 <section class="section" id="gallery">
  <div class="section-head"><div class="eyebrow">The collection</div><h2>Selected Paintings</h2><p>Browse the collection and enquire directly about a piece you love.</p></div>
- <div class="filters"><button class="filter active" data-filter="All">All paintings</button><button class="filter" data-filter="Traditional">Traditional</button><button class="filter" data-filter="Modern">Modern</button></div>
+ <div class="filters"><button class="filter active" data-filter="All">All paintings</button></div>
  <div class="gallery" id="galleryGrid"></div>
 </section>
 <section class="section about" id="artist">
@@ -96,7 +96,7 @@ const WHATSAPP_NUMBER = '918125702585';
 const TOTAL_PAINTINGS = 24;
 
 // Optional overrides for specific numbers (1..24), e.g.:
-// const CUSTOM_DETAILS = { 1: { title: 'Village Elder', style: 'Traditional', sold: false } };
+// const CUSTOM_DETAILS = { 1: { title: 'Village Elder', sold: false } };
 const CUSTOM_DETAILS = {};
 
 const PAINTINGS = Array.from({ length: TOTAL_PAINTINGS }, (_, index) => {
@@ -105,7 +105,6 @@ const PAINTINGS = Array.from({ length: TOTAL_PAINTINGS }, (_, index) => {
   return {
     title: custom.title || 'Original Painting ' + num,
     price: custom.price ?? null,
-    style: custom.style || 'Traditional',
     size: custom.size || '',
     desc: custom.desc || 'Original artwork by Boddeti Suryanarayana.',
     image: custom.image || ('painting' + num + '.jpg'),
@@ -123,21 +122,20 @@ function escapeHtml(s) {
 
 function render() {
   const grid = $('galleryGrid');
-  const active = document.querySelector('.filter.active')?.dataset.filter || 'All';
-  const shown = PAINTINGS.filter(p => active === 'All' || p.style === active);
-  grid.innerHTML = shown.length ? '' : '<div class="empty">No paintings in this category yet.</div>';
-  shown.forEach(p => {
+  grid.innerHTML = PAINTINGS.length ? '' : '<div class="empty">New paintings will be added to the gallery soon.</div>';
+  PAINTINGS.forEach(p => {
     const card = document.createElement('article');
     card.className = 'painting';
     const visual = p.image
       ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" onerror="this.closest(\'.painting\').style.display=\'none\'">'
       : '<div class="no-image">Painting photo</div>';
     const priceText = money(p.price);
+    const metaText = p.size ? '<div class="meta">' + escapeHtml(p.size) + '</div>' : '';
     const msg = 'Hello, I am interested in "' + p.title + '". Please share more details.';
     card.innerHTML =
       '<div class="painting-image">' + visual + '</div>' +
       '<div class="painting-info">' +
-        '<div class="meta">' + escapeHtml(p.style) + (p.size ? ' · ' + escapeHtml(p.size) : '') + '</div>' +
+        metaText +
         '<h3>' + escapeHtml(p.title) + '</h3>' +
         (p.desc ? '<div style="font:13px Arial,sans-serif;color:#77716a;line-height:1.5">' + escapeHtml(p.desc) + '</div>' : '') +
         '<div class="price-row">' + (priceText ? '<span class="price">' + priceText + '</span>' : '<span></span>') + '<span class="status ' + (p.sold ? 'sold' : '') + '">' + (p.sold ? 'Sold' : 'Available') + '</span></div>' +
@@ -146,12 +144,6 @@ function render() {
     grid.appendChild(card);
   });
 }
-
-document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  render();
-}));
 
 $('year').textContent = new Date().getFullYear();
 render();
