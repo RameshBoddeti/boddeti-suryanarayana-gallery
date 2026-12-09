@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore original paintings by Boddeti Suryanarayana. Enquire through WhatsApp.">
-<title>Boddeti Suryanarayana | Art Gallery</title>
+<meta name="description" content="Handcrafted original paintings by Boddeti Suryanarayana: expressive portraits and village scenes in rich colour. Enquire through WhatsApp.">
+<link rel="canonical" href="https://rameshboddeti.github.io/boddeti-suryanarayana-gallery/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boddeti Suryanarayana | Original Handcrafted Paintings">
+<meta property="og:description" content="Handcrafted original paintings by Boddeti Suryanarayana: expressive portraits and village scenes in rich colour.">
+<meta property="og:url" content="https://rameshboddeti.github.io/boddeti-suryanarayana-gallery/">
+<meta property="og:image" content="https://rameshboddeti.github.io/boddeti-suryanarayana-gallery/painting2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Boddeti Suryanarayana | Original Handcrafted Paintings</title>
 <style>
 :root{--ink:#22201d;--muted:#77716a;--paper:#fbf8f2;--card:#fffdf9;--accent:#a45b36;--accent2:#d7b58b;--line:#e9e1d6;--green:#246b48}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
@@ -40,7 +47,7 @@ footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:
  <div class="hero-art"><div class="art-frame"><div class="art-placeholder">Every painting<br>tells a story</div></div><div class="floating-note">ORIGINAL ARTWORK</div></div>
 </section>
 <section class="section" id="gallery">
- <div class="section-head"><div class="eyebrow">The collection</div><h2>Selected Paintings</h2><p>Browse the collection and enquire directly about a piece you love.</p></div>
+ <div class="section-head"><div class="eyebrow">The collection</div><h2>Selected Paintings</h2><p>Discover the captivating collection of handcrafted artworks by Boddeti Suryanarayana, where creativity, imagination, and artistic expression come together. Each painting is meticulously crafted by hand, reflecting the artist’s unique vision through expressive compositions, rich colours, and an exceptional attention to detail. Browse the collection and enquire directly about a piece you love.</p></div>
  <div class="filters"><button class="filter active" data-filter="All">All paintings</button></div>
  <div class="gallery" id="galleryGrid"></div>
 </section>
@@ -97,7 +104,32 @@ const TOTAL_PAINTINGS = 24;
 
 // Optional overrides for specific numbers (1..24), e.g.:
 // const CUSTOM_DETAILS = { 1: { title: 'Village Elder', sold: false } };
-const CUSTOM_DETAILS = { 1: { title: 'Adivasi Grandmother' }, 2: { title: 'Adivasi Woman at Rest' }, 3: { title: 'Brass and Tulsi' }, 4: { title: 'Gaushala Morning' }, 5: { title: 'Lady in Red' }, 6: { title: 'Silver and Gold, Adivasi Woman' }, 7: { title: 'Chutta Smoker' }, 8: { title: 'Haat Day Earnings' }, 9: { title: 'The Forest Elder' }, 10: { title: 'Saffron Adivasi Woman' }, 11: { title: 'Dusk Over the Adivasi Village' }, 12: { title: 'Papaya Haat' }, 13: { title: 'The Red Shawl' }, 14: { title: 'Eyes Toward the Sky' }, 15: { title: 'Maa and Child' }, 16: { title: 'Forest Harvest Basket' }, 17: { title: 'Sharing the Water' }, 18: { title: 'Water Pot Bearer' }, 19: { title: 'Haat Bound with Her Rooster' }, 20: { title: 'Rooster Keeper in Blue' }, 21: { title: 'Tying the Rooster' }, 22: { title: 'Joyful Adivasi Woman' }, 23: { title: 'Green Chilli Seller' }, 24: { title: 'Unfazed Adivasi Elder' } };
+const CUSTOM_DETAILS = {
+  1: { title: "Adivasi Grandmother", desc: "A weathered, deeply expressive portrait of an elder, painted with fine attention to every line of the face and the glint of her gold nose rings.", size: "24 x 24 inches · Acrylic on canvas" },
+  2: { title: "Adivasi Woman at Rest", desc: "A quiet moment of rest: a smiling woman in a white scarf, her hands clasped, yellow bangles catching the warm light." },
+  3: { title: "Brass and Tulsi", desc: "A still life of everyday village life: polished brass pots, a tulsi plant, coconuts and a pumpkin, painted with rich reflections." },
+  4: { title: "Gaushala Morning", desc: "Sunlight falls across a village cowshed as a man pours water for a cow, with a buffalo and a young boy looking on." },
+  5: { title: "Lady in Red", desc: "A woman seen from behind in a vivid red saree, one hand held out, against a glowing ochre background." },
+  6: { title: "Silver and Gold, Adivasi Woman", desc: "A monochrome study in grey where only the gold nose rings and yellow bangles carry colour." },
+  7: { title: "Chutta Smoker", desc: "A woman crouches with a cheroot and looks back over her shoulder, her richly patterned clothes glowing against a dark ground." },
+  8: { title: "Haat Day Earnings", desc: "A woman in a blue checked saree carefully counts the day's earnings." },
+  9: { title: "The Forest Elder", desc: "A bearded elder in soft white cloth, caught in a thoughtful moment as smoke curls upward." },
+  10: { title: "Saffron Adivasi Woman", desc: "A woman in a glowing orange saree with a deep blue shawl gazes into the distance." },
+  11: { title: "Dusk Over the Adivasi Village", desc: "A woman in a red patterned shawl and bright patchwork cloth stands out against a deep black background." },
+  12: { title: "Papaya Haat", desc: "Women of the village sit together behind baskets of green papayas, each face full of character." },
+  13: { title: "The Red Shawl", desc: "A woman wrapped in a red patterned shawl holds a cheroot, painted with striking texture and warm colour." },
+  14: { title: "Eyes Toward the Sky", desc: "A tender close portrait of an older woman looking skyward, with fine detail in her gold jewellery and a soft purple shawl." },
+  15: { title: "Maa and Child", desc: "A mother carries her child in a white sling in a close and caring moment." },
+  16: { title: "Forest Harvest Basket", desc: "A woman balances a large cane basket on her head, her bangles and purple checked shawl painted in fine detail." },
+  17: { title: "Sharing the Water", desc: "Two elders share a quiet moment as water is poured, with a steel tumbler and a bright flowered shawl." },
+  18: { title: "Water Pot Bearer", desc: "A woman carries a shining steel pot on her head, in a magenta blouse and patterned saree." },
+  19: { title: "Haat Bound with Her Rooster", desc: "A woman in orange sits with a rooster resting on a printed carry bag, in warm earth tones." },
+  20: { title: "Rooster Keeper in Blue", desc: "A woman in a blue saree cradles a white rooster against a deep maroon background." },
+  21: { title: "Tying the Rooster", desc: "A woman crouches and ties a rooster's leg with blue thread, in a bright floral saree." },
+  22: { title: "Joyful Adivasi Woman", desc: "A woman in a glowing orange saree strides forward with a joyful smile." },
+  23: { title: "Green Chilli Seller", desc: "A woman crouches behind a basket of fresh green chillies, her teal saree and bangles richly painted." },
+  24: { title: "Unfazed Adivasi Elder", desc: "A framed close portrait of an elder with a cheroot and a sidelong glance." }
+};
 
 const PAINTINGS = Array.from({ length: TOTAL_PAINTINGS }, (_, index) => {
   const num = index + 1;
@@ -127,7 +159,7 @@ function render() {
     const card = document.createElement('article');
     card.className = 'painting';
     const visual = p.image
-      ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" onerror="this.closest(\'.painting\').style.display=\'none\'">'
+      ? '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" decoding="async" onerror="this.closest(\'.painting\').style.display=\'none\'">'
       : '<div class="no-image">Painting photo</div>';
     const priceText = money(p.price);
     const metaText = p.size ? '<div class="meta">' + escapeHtml(p.size) + '</div>' : '';
