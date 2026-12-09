@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://rameshboddeti.github.io/boddeti-suryanarayana-gallery/">
 <meta property="og:image" content="https://rameshboddeti.github.io/boddeti-suryanarayana-gallery/painting2.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
 <title>Boddeti Suryanarayana | Original Handcrafted Paintings</title>
 <style>
 :root{--ink:#22201d;--muted:#77716a;--paper:#fbf8f2;--card:#fffdf9;--accent:#a45b36;--accent2:#d7b58b;--line:#e9e1d6;--green:#246b48}
@@ -43,6 +44,13 @@ footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:
 .lb-btn:hover{background:rgba(255,255,255,.28)}
 .lb-close{top:12px;right:12px}.lb-prev{left:10px;top:42%}.lb-next{right:10px;top:42%}
 body.lb-lock{overflow:hidden}
+.art-frame{position:relative}
+.hero-slides{position:absolute;inset:13px;overflow:hidden}.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.hero-slides img.on{opacity:1}
+.highlights{display:flex;justify-content:center;gap:18px 44px;flex-wrap:wrap;padding:24px max(5vw,20px);background:#fffdf9;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px Arial,sans-serif;color:#5f5850;text-align:center}.highlights strong{display:block;margin-bottom:3px;font:normal 22px Georgia,serif;color:var(--accent)}
+.featured{max-width:1200px;margin:0 auto 40px}.featured h3{text-align:center;font:normal 26px Georgia,serif;margin:0 0 18px}.featured-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feat{margin:0;background:var(--card);border:1px solid var(--line);cursor:zoom-in}.feat img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.feat figcaption{padding:10px 12px;font:15px Georgia,serif;text-align:center}
+.painting-image{height:360px}.painting-image img{object-position:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:10px;align-items:flex-end}.fab a,.fab button{border:0;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px #00000030}.fab .wa{background:#25a05a;color:#fff;padding:12px 16px;border-radius:24px;font:13px Arial,sans-serif;letter-spacing:.03em}.fab .top{display:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}.fab .top.show{display:block}
+@media(max-width:800px){.featured-row{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -55,10 +63,12 @@ body.lb-lock{overflow:hidden}
  <div><div class="eyebrow">A collection of original art</div><h1>Art that brings<br>spaces to life.</h1>
  <p>Explore original paintings by <strong>Boddeti Suryanarayana</strong>. Each artwork is created with care, imagination and a love for colour.</p>
  <div class="actions"><a class="btn" href="#gallery">Explore paintings</a><a class="btn secondary" href="#contact">Enquire about artwork</a></div></div>
- <div class="hero-art"><div class="art-frame"><div class="art-placeholder">Every painting<br>tells a story</div></div><div class="floating-note">ORIGINAL ARTWORK</div></div>
+ <div class="hero-art"><div class="art-frame"><div class="hero-slides" id="heroSlides"><img class="on" src="painting12.jpg" alt="Papaya Haat"><img src="painting4.jpg" alt="Gaushala Morning" loading="lazy"><img src="painting17.jpg" alt="Sharing the Water" loading="lazy"><img src="painting2.jpg" alt="Adivasi Woman at Rest" loading="lazy"></div></div><div class="floating-note">ORIGINAL ARTWORK</div></div>
 </section>
+<div class="highlights"><div><strong>35 years</strong>as an artist</div><div><strong>B.F.A.</strong>Bachelor of Fine Arts</div><div><strong>2020</strong>‘Art Maestro’ International Award</div><div><strong>2009</strong>AP State Best Teacher Award</div></div>
 <section class="section" id="gallery">
  <div class="section-head"><div class="eyebrow">The collection</div><h2>Selected Paintings</h2><p>Discover the captivating collection of handcrafted artworks by Boddeti Suryanarayana, where creativity, imagination, and artistic expression come together. Each painting is meticulously crafted by hand, reflecting the artist’s unique vision through expressive compositions, rich colours, and an exceptional attention to detail. Browse the collection and enquire directly about a piece you love.</p></div>
+ <div class="featured" id="featured"></div>
  <div class="filters"><button class="filter active" data-filter="All">All paintings</button></div>
  <div class="gallery" id="galleryGrid"></div>
 </section>
@@ -67,7 +77,7 @@ body.lb-lock{overflow:hidden}
   <img src="artist.jpeg" alt="Portrait of Boddeti Suryanarayana" onerror="this.style.display='none'">
   <div class="artist-caption">BODDETI SURYANARAYANA · B.F.A</div>
  </div>
- <div><div class="eyebrow" style="color:#d7b58b">Meet the artist</div><h2>Boddeti Suryanarayana</h2><p>An artist working across traditional and modern styles. This gallery is a space to discover original paintings, learn about each artwork and connect directly with the artist.</p><p>Interested in a painting or a commissioned artwork? Send an enquiry and start a conversation.</p></div>
+ <div><div class="eyebrow" style="color:#d7b58b">Meet the artist</div><h2>Boddeti Suryanarayana</h2><p>Boddeti Suryanarayana is a B.F.A.-trained artist and retired drawing teacher with 35 years of experience. His paintings celebrate the faces, colours and everyday moments of village and Adivasi life: portraits, market scenes and quiet still lifes, each painted by hand with close attention to detail.</p><p>His work has been recognised with the ‘Art Maestro’ International Award (2020), the Konaseema Chitrakala Parishad International Awards (2007–2022) and the AP State Best Teacher Award (2009).</p><p>Interested in a painting or a commissioned artwork? Send an enquiry and start a conversation.</p></div>
 </section>
 <section class="section" id="biodata">
  <div class="section-head"><div class="eyebrow">Profile &amp; recognition</div><h2>Artist Bio-Data</h2><p>Personal background, qualifications, experience, and awards.</p></div>
@@ -108,6 +118,7 @@ body.lb-lock{overflow:hidden}
  <a class="btn" id="contactWhatsApp" href="https://wa.me/918125702585?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20paintings." target="_blank" rel="noopener">Message on WhatsApp</a>
 </section>
 </main>
+<div class="fab"><button class="top" id="toTop" aria-label="Back to top">↑</button><a class="wa" id="fabWA" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>
 <footer>© <span id="year"></span> BODDETI SURYANARAYANA · ORIGINAL ARTWORK</footer>
 <script>
 const WHATSAPP_NUMBER = '918125702585';
@@ -223,6 +234,7 @@ render();
   function open(i) { show(i); box.classList.add('open'); document.body.classList.add('lb-lock'); }
   function close() { box.classList.remove('open'); document.body.classList.remove('lb-lock'); }
 
+  window.openLightbox = open;
   $('galleryGrid').addEventListener('click', e => {
     const img = e.target.closest('.painting-image img');
     if (!img) return;
@@ -246,6 +258,31 @@ render();
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
     startX = null;
   }, { passive: true });
+})();
+
+// Featured works, hero slideshow and floating buttons
+(function () {
+  const FEATURED = [12, 4, 17, 2];
+  $('featured').innerHTML = '<h3>Featured works</h3><div class="featured-row">' +
+    FEATURED.map(n => '<figure class="feat" data-i="' + (n - 1) + '"><img src="' + escapeHtml(PAINTINGS[n - 1].image) + '" alt="' + escapeHtml(PAINTINGS[n - 1].title) + '" loading="lazy"><figcaption>' + escapeHtml(PAINTINGS[n - 1].title) + '</figcaption></figure>').join('') +
+    '</div>';
+  $('featured').addEventListener('click', e => {
+    const f = e.target.closest('.feat');
+    if (f) window.openLightbox(Number(f.dataset.i));
+  });
+
+  const slides = [...document.querySelectorAll('#heroSlides img')];
+  let k = 0;
+  if (slides.length > 1) setInterval(() => {
+    slides[k].classList.remove('on');
+    k = (k + 1) % slides.length;
+    slides[k].classList.add('on');
+  }, 4500);
+
+  $('fabWA').href = waLink('Hello, I would like to enquire about your paintings.');
+  const top = $('toTop');
+  top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 700), { passive: true });
 })();
 </script>
 </body>
