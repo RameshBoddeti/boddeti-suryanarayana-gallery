@@ -94,14 +94,20 @@ footer{padding:25px 5vw;text-align:center;background:#1c1d1b;color:#c9c1b6;font:
 <script>
 const WHATSAPP_NUMBER = '918125702585';
 
-// Add paintings uploaded to your GitHub repo here so visitors see them when clicking Gallery:
 const PAINTINGS = [
-  // Example:
-  // { title: 'Sample Artwork', price: 8000, style: 'Traditional', size: '24 × 36 in', desc: 'Original painting', image: 'painting1.jpg', sold: false }
+  {
+    title: 'Original Painting I',
+    price: 0,
+    style: 'Traditional',
+    size: '',
+    desc: 'Original artwork by Boddeti Suryanarayana.',
+    image: 'painting1.jpg',
+    sold: false
+  }
 ];
 
 const $ = id => document.getElementById(id);
-const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const money = n => Number(n || 0) > 0 ? '₹' + Number(n).toLocaleString('en-IN') : 'Price on request';
 const waLink = message => 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 
 function escapeHtml(s) {
